@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aman Online Shopping Store</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color:#f4f4f4;
+            margin:0;
+            padding:0;
+        }
+
+        header{
+            background-color:#2874f0;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        #datetime{
+            font-size:14px;
+            margin-top:10px;
+        }
+
+        .container{
+            width:80%;
+            margin:20px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            color:#2874f0;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-bottom:20px;
+        }
+
+        table,th,td{
+            border:1px solid gray;
+        }
+
+        th{
+            background-color:#2874f0;
+            color:white;
+        }
+
+        th,td{
+            padding:10px;
+            text-align:center;
+        }
+
+        input,select,textarea{
+            width:100%;
+            padding:8px;
+            margin-top:5px;
+            margin-bottom:10px;
+            box-sizing:border-box;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"]{
+            width:auto;
+        }
+
+        .btn{
+            background-color:#2874f0;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            cursor:pointer;
+            margin-right:10px;
+        }
+
+        .btn:hover{
+            background-color:#1b5ec9;
+        }
+
+        footer{
+            background-color:#2874f0;
+            color:white;
+            text-align:center;
+            padding:15px;
+            margin-top:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛒 Aman Online Shopping Store</h1>
+    <p>Your One-Stop Shopping Destination</p>
+    <p id="datetime"></p>
+</header>
+
+<div class="container">
+
+    <h2>Product Categories</h2>
+    <ul>
+        <li>Mobiles</li>
+        <li>Laptops</li>
+        <li>Clothing</li>
+        <li>Shoes</li>
+        <li>Accessories</li>
+    </ul>
+
+    <h2>Featured Products</h2>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Smartphone</td>
+            <td>₹15,000</td>
+            <td>Available</td>
+        </tr>
+
+        <tr>
+            <td>Laptop</td>
+            <td>₹45,000</td>
+            <td>Available</td>
+        </tr>
+
+        <tr>
+            <td>Sports Shoes</td>
+            <td>₹2,500</td>
+            <td>Limited Stock</td>
+        </tr>
+    </table>
+
+    <h2>Customer Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+
+        <label>Full Name:</label>
+        <input type="text" id="name">
+
+        <label>Email:</label>
+        <input type="email" id="email">
+
+        <label>Password:</label>
+        <input type="password" id="password">
+
+        <label>Gender:</label><br>
+        <input type="radio" name="gender"> Male
+        <input type="radio" name="gender"> Female
+        <br><br>
+
+        <label>Interested Categories:</label><br>
+        <input type="checkbox"> Mobiles
+        <input type="checkbox"> Laptops
+        <input type="checkbox"> Clothing
+        <input type="checkbox"> Shoes
+        <br><br>
+
+        <label>Select City:</label>
+        <select>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Pune</option>
+            <option>Bangalore</option>
+        </select>
+
+        <label>Delivery Address:</label>
+        <textarea rows="4"></textarea>
+
+        <label>Upload Payment Screenshot:</label>
+        <input type="file">
+
+        <input type="submit" value="Place Order" class="btn">
+        <input type="reset" value="Clear" class="btn">
+
+    </form>
+
+</div>
+
+<footer>
+    <p>© 2026 Aman Online Shopping Store</p>
+    <p>Email: support@amanshop.com</p>
+</footer>
+
+<script>
+    function validateForm() {
+
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let password = document.getElementById("password").value;
+
+        if(name === "") {
+            alert("Please enter your name.");
+            return false;
+        }
+
+        if(email === "") {
+            alert("Please enter your email.");
+            return false;
+        }
+
+        if(password.length < 6) {
+            alert("Password must be at least 6 characters.");
+            return false;
+        }
+
+        alert("🎉 Order Placed Successfully!");
+        return true;
+    }
+
+    function showDateTime() {
+        let now = new Date();
+        document.getElementById("datetime").innerHTML =
+        "Date & Time: " + now.toLocaleString();
+    }
+
+    showDateTime();
+    setInterval(showDateTime, 1000);
+</script>
+
+</body>
+</html>
